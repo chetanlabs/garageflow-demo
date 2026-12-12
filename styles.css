@@ -5530,296 +5530,192 @@ small {
 
 
 /* ==========================================================================
-   GARAGEFLOW — UNIVERSAL CARD COLOUR SEQUENCE & UPDATED CARD SPECIFICATIONS
-   Sequence: Card 1 = Blue (#2563EB) | Card 2 = Green (#16A34A) | Card 3 = Orange (#F97316)
-   Desktop Specs: 324px x 440px | radius 88px | padding 30px 48px 58px |
-                  icon 78x78px | gap 24px | title 46px | value 54px
+   GARAGEFLOW — RESTORED ORIGINAL CARD LOOK + DARKER, BOLDER, +2PX TITLES
+   Preserves the original soft-tinted circular icons, centered card layout,
+   white card surface & shadow, and full wrapped titles (zero ellipsis).
    ========================================================================== */
 :root {
   --gf-card-blue: #2563EB;
   --gf-card-blue-bg: rgba(37, 99, 235, 0.12);
   --gf-card-blue-border: rgba(37, 99, 235, 0.28);
-  --gf-card-green: #16A34A;
-  --gf-card-green-bg: rgba(22, 163, 74, 0.12);
-  --gf-card-green-border: rgba(22, 163, 74, 0.28);
   --gf-card-orange: #F97316;
   --gf-card-orange-bg: rgba(249, 115, 22, 0.12);
   --gf-card-orange-border: rgba(249, 115, 22, 0.28);
+  --gf-card-green: #16A34A;
+  --gf-card-green-bg: rgba(22, 163, 74, 0.12);
+  --gf-card-green-border: rgba(22, 163, 74, 0.28);
 }
 
-/* Universal semantic icon badge colours */
-.dashboard-stat-icon.blue,
-.summary-icon-badge.blue {
+/* Soft-tinted circular icon badges (original GarageFlow look) */
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.blue,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.blue {
   background: var(--gf-card-blue-bg) !important;
   color: var(--gf-card-blue) !important;
   border: 1.5px solid var(--gf-card-blue-border) !important;
 }
 
-.dashboard-stat-icon.green,
-.summary-icon-badge.green {
-  background: var(--gf-card-green-bg) !important;
-  color: var(--gf-card-green) !important;
-  border: 1.5px solid var(--gf-card-green-border) !important;
-}
-
-.dashboard-stat-icon.orange,
-.summary-icon-badge.orange {
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.orange,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.orange {
   background: var(--gf-card-orange-bg) !important;
   color: var(--gf-card-orange) !important;
   border: 1.5px solid var(--gf-card-orange-border) !important;
 }
 
-/* Positional safeguard enforcing Blue -> Green -> Orange across every 3-card row */
-.dashboard-row-3 > .dashboard-stat-card:nth-child(1) .dashboard-stat-icon,
-.dashboard-row-3 > .dashboard-stat-card:nth-child(1) .summary-icon-badge {
-  background: var(--gf-card-blue-bg) !important;
-  color: var(--gf-card-blue) !important;
-  border: 1.5px solid var(--gf-card-blue-border) !important;
-}
-
-.dashboard-row-3 > .dashboard-stat-card:nth-child(2) .dashboard-stat-icon,
-.dashboard-row-3 > .dashboard-stat-card:nth-child(2) .summary-icon-badge {
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon.green,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge.green {
   background: var(--gf-card-green-bg) !important;
   color: var(--gf-card-green) !important;
   border: 1.5px solid var(--gf-card-green-border) !important;
 }
 
-.dashboard-row-3 > .dashboard-stat-card:nth-child(3) .dashboard-stat-icon,
-.dashboard-row-3 > .dashboard-stat-card:nth-child(3) .summary-icon-badge {
-  background: var(--gf-card-orange-bg) !important;
-  color: var(--gf-card-orange) !important;
-  border: 1.5px solid var(--gf-card-orange-border) !important;
-}
-
-/* Base alignment & full text visibility (zero ellipsis / zero clipping) */
-.dashboard-row-3 {
+/* Centered original card layout with natural title wrapping (zero ellipsis) */
+.dashboard-row-3.gf-summary-cards-row {
   display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
   align-items: stretch !important;
-  box-sizing: border-box !important;
   width: 100% !important;
 }
 
-.dashboard-row-3 > .dashboard-stat-card,
-.dashboard-row-3 > .white-summary-card {
+.dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card,
+.dashboard-row-3.gf-summary-cards-row > .white-summary-card {
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: space-between !important;
   text-align: center !important;
+  background: #ffffff !important;
+  border-radius: 26px !important;
+  padding: 16px 10px 18px !important;
+  min-height: 150px !important;
+  height: auto !important;
+  width: 100% !important;
   overflow: visible !important;
   min-width: 0 !important;
-  background: #ffffff !important;
+  gap: 8px !important;
 }
 
-.dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon,
-.dashboard-row-3 > .dashboard-stat-card .summary-icon-badge {
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
   border-radius: 50% !important;
   flex-shrink: 0 !important;
   margin: 0 !important;
 }
 
-.dashboard-row-3 > .dashboard-stat-card .dashboard-stat-label,
-.dashboard-row-3 > .dashboard-stat-card .summary-metric-label {
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
+.dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+/* Title: darker, bolder, +2px larger than previous 12.5px, full natural wrap */
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
+.dashboard-row-3.gf-summary-cards-row .summary-metric-label {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  line-height: 1.25 !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
   overflow-wrap: break-word !important;
   word-break: normal !important;
-  hyphens: none !important;
   text-align: center !important;
   margin: 0 !important;
 }
 
-.dashboard-row-3 > .dashboard-stat-card .dashboard-stat-value,
-.dashboard-row-3 > .dashboard-stat-card .summary-metric-value {
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
+.dashboard-row-3.gf-summary-cards-row .summary-metric-value {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.15 !important;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
-  overflow-wrap: break-word !important;
   text-align: center !important;
   margin: 0 !important;
 }
 
-/* Desktop specification (>= 1025px): exact finalised card dimensions & typography */
-@media (min-width: 1025px) {
-  .page-container {
-    max-width: 1120px !important;
-  }
-
-  .dashboard-row-3 {
-    grid-template-columns: repeat(3, 324px) !important;
-    justify-content: center !important;
-    gap: 24px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card,
-  .dashboard-row-3 > .white-summary-card {
-    width: 324px !important;
-    height: 440px !important;
-    min-height: 440px !important;
-    border-radius: 88px !important;
-    padding: 30px 48px 58px !important;
+@media (min-width: 769px) {
+  .dashboard-row-3.gf-summary-cards-row {
     gap: 16px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge {
-    width: 78px !important;
-    height: 78px !important;
-    min-width: 78px !important;
-    min-height: 78px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon svg,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge svg {
-    width: 38px !important;
-    height: 38px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-label,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-label {
-    font-size: 46px !important;
-    line-height: 1.12 !important;
-    font-weight: 500 !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-value,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-value {
-    font-size: 54px !important;
-    line-height: 1.08 !important;
-    font-weight: 600 !important;
-  }
-}
-
-/* Tablet breakpoint (769px - 1024px): proportional 3-column layout, zero overflow */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .dashboard-row-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card,
-  .dashboard-row-3 > .white-summary-card {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 290px !important;
-    border-radius: 52px !important;
-    padding: 24px 20px 36px !important;
-    gap: 14px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge {
-    width: 62px !important;
-    height: 62px !important;
-    min-width: 62px !important;
-    min-height: 62px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon svg,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge svg {
-    width: 30px !important;
-    height: 30px !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-label,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-label {
-    font-size: clamp(20px, 2.5vw, 30px) !important;
-    line-height: 1.18 !important;
-    font-weight: 500 !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-value,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-value {
-    font-size: clamp(26px, 3.2vw, 38px) !important;
-    line-height: 1.12 !important;
-    font-weight: 600 !important;
-  }
-}
-
-/* Mobile breakpoint (<= 768px): compact 3-column grid with full wrapped title visibility */
-@media (max-width: 768px) {
-  .dashboard-row-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  .dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card,
+  .dashboard-row-3.gf-summary-cards-row > .white-summary-card {
+    padding: 20px 14px 22px !important;
+    min-height: 168px !important;
+    border-radius: 28px !important;
     gap: 10px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card,
-  .dashboard-row-3 > .white-summary-card {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 148px !important;
-    border-radius: 26px !important;
-    padding: 14px 10px 18px !important;
-    gap: 8px !important;
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
+  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon svg,
+  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge svg {
+    width: 24px !important;
+    height: 24px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon svg,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge svg {
-    width: 21px !important;
-    height: 21px !important;
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
+  .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
+    font-size: 16px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-label,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-label {
-    font-size: 12.5px !important;
-    line-height: 1.25 !important;
-    font-weight: 500 !important;
-  }
-
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-value,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-value {
-    font-size: 21px !important;
-    line-height: 1.15 !important;
-    font-weight: 600 !important;
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
+  .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
+    font-size: 26px !important;
   }
 }
 
 @media (max-width: 379px) {
-  .dashboard-row-3 {
+  .dashboard-row-3.gf-summary-cards-row {
     gap: 8px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card,
-  .dashboard-row-3 > .white-summary-card {
+  .dashboard-row-3.gf-summary-cards-row > .dashboard-stat-card,
+  .dashboard-row-3.gf-summary-cards-row > .white-summary-card {
     padding: 12px 6px 16px !important;
     border-radius: 20px !important;
-    min-height: 136px !important;
+    min-height: 138px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-icon,
-  .dashboard-row-3 > .dashboard-stat-card .summary-icon-badge {
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-icon,
+  .dashboard-row-3.gf-summary-cards-row .summary-icon-badge {
     width: 38px !important;
     height: 38px !important;
     min-width: 38px !important;
     min-height: 38px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-label,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-label {
-    font-size: 11px !important;
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-label,
+  .dashboard-row-3.gf-summary-cards-row .summary-metric-label {
+    font-size: 13px !important;
   }
 
-  .dashboard-row-3 > .dashboard-stat-card .dashboard-stat-value,
-  .dashboard-row-3 > .dashboard-stat-card .summary-metric-value {
-    font-size: 18px !important;
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value,
+  .dashboard-row-3.gf-summary-cards-row .summary-metric-value {
+    font-size: 19px !important;
   }
 }
