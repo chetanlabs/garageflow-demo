@@ -9295,16 +9295,30 @@ function bindBusinessProfileEvents(container) {
 const appRoot = document.getElementById('app');
 
 function mountShell(pageRenderFn, params) {
+  const shouldAnimateSheet = Boolean(AppState._animateIndependentSheet);
+  AppState._animateIndependentSheet = false;
+
   const existingOutlet = document.getElementById('screen-outlet');
   const existingBottomNav = appRoot.querySelector('.bottom-nav');
 
   if (existingOutlet && existingBottomNav && appRoot.className === 'app-shell') {
     const activeTab = getActiveTabKey(AppState.currentRoute);
+    const navIcons = {
+      dashboard: { icon: ICONS.home, activeIcon: ICONS.homeActive },
+      services: { icon: ICONS.wrench, activeIcon: ICONS.wrenchActive },
+      customers: { icon: ICONS.users, activeIcon: ICONS.usersActive },
+      payments: { icon: ICONS.wallet, activeIcon: ICONS.walletActive }
+    };
     existingBottomNav.querySelectorAll('[data-nav]').forEach((btn) => {
       const target = btn.getAttribute('data-nav');
       const isAct = target === activeTab;
       btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+      if (isAct) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+      const pill = btn.querySelector('.bottom-nav-icon-pill');
+      if (pill && navIcons[target]) {
+        pill.innerHTML = isAct ? navIcons[target].activeIcon : navIcons[target].icon;
+      }
     });
     existingOutlet.innerHTML = '';
   } else {
@@ -9317,6 +9331,30 @@ function mountShell(pageRenderFn, params) {
 
   const outlet = document.getElementById('screen-outlet');
   pageRenderFn(outlet, params);
+
+  if (shouldAnimateSheet) {
+    const pageContainer = outlet.querySelector('.page-container');
+    if (pageContainer) {
+      AppState._sheetAnimToken = (AppState._sheetAnimToken || 0) + 1;
+      const myToken = AppState._sheetAnimToken;
+      pageContainer.classList.remove('gf-sheet-entering');
+      pageContainer.classList.add('gf-sheet-pre-enter');
+      void pageContainer.offsetHeight;
+      requestAnimationFrame(() => {
+        if (AppState._sheetAnimToken !== myToken) return;
+        requestAnimationFrame(() => {
+          if (AppState._sheetAnimToken !== myToken) return;
+          pageContainer.classList.remove('gf-sheet-pre-enter');
+          pageContainer.classList.add('gf-sheet-entering');
+          setTimeout(() => {
+            if (AppState._sheetAnimToken === myToken && pageContainer) {
+              pageContainer.classList.remove('gf-sheet-entering');
+            }
+          }, 430);
+        });
+      });
+    }
+  }
 }
 
 // Register all 13 Admin Portal routes
