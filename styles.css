@@ -165,32 +165,10 @@ ul, ol {
   overflow-x: hidden;
 }
 
-/* Fixed non-scrolling mobile viewport shell for the Login Screen */
-.app-shell.auth-layout {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-  height: var(--vvh, 100vh);
-  height: var(--vvh, 100dvh);
-  min-height: 0;
-  max-height: var(--vvh, 100dvh);
-  overflow: hidden;
-  overscroll-behavior: none;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 50%, #f5f8ff 100%);
-  padding: 0;
-}
 
-.app-shell.auth-layout #screen-outlet {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+.app-shell
+
+.app-shell
 
 #screen-outlet {
   width: 100%;
@@ -278,20 +256,11 @@ h1, h2, h3,
 .page-title,
 .section-title,
 .card-title,
-.sa-card-title,
-.btn-primary,
-.sa-submit-btn {
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
+
 
 .text-muted,
 .form-helper,
-.sa-card-desc,
-.login-subtitle,
-small {
-  font-weight: 400;
-}
+
 
 /* Tabular numerals for clean ₹ currency and invoice table alignment */
 .invoice-details-table,
@@ -365,397 +334,65 @@ small {
   }
 }
 
-/* WhatsApp Service Updates Screen & Reusable Optional Details Modal */
-.wa-updates-summary-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #ffffff;
-  border: 1px solid #dbe6f7;
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-}
-.wa-updates-summary-icon {
-  width: 58px;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1769ee;
-  flex-shrink: 0;
-  border-right: 1px solid #e2e8f0;
-  padding-right: 14px;
-}
-.wa-updates-summary-icon svg {
-  width: 40px;
-  height: 40px;
-}
-.wa-updates-summary-info {
-  flex: 1;
-  min-width: 0;
-}
-.wa-updates-summary-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-.wa-updates-customer-name {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #0f172a;
-  line-height: 1.25;
-}
-.wa-updates-meta-line {
-  font-size: 0.8125rem;
-  color: #475569;
-  line-height: 1.45;
-  font-weight: 500;
-}
-.wa-updates-status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
-}
-.wa-updates-status-pill.status-inprogress {
-  background: #e0edff;
-  color: #1769ee;
-}
-.wa-updates-status-pill.status-received {
-  background: #fef3c7;
-  color: #b45309;
-}
-.wa-updates-status-pill.status-ready {
-  background: #dcfce7;
-  color: #15803d;
-}
-.wa-updates-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.wa-update-card {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff;
-  border: 1px solid #dbe6f7;
-  border-radius: 16px;
-  padding: 14px 14px;
-  text-align: left;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
-}
-.wa-update-card:not(:disabled):active {
-  transform: scale(0.99);
-}
-.wa-update-card:not(:disabled):hover {
-  border-color: #93c5fd;
-  box-shadow: 0 6px 16px rgba(23, 105, 238, 0.09);
-}
-.wa-update-card:disabled,
-.wa-update-card.is-disabled {
-  opacity: 0.46;
-  background: #f8fafc;
-  border-color: #e2e8f0;
-  cursor: not-allowed;
-  box-shadow: none;
-  filter: grayscale(0.35);
-}
-.wa-update-card-icon {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1769ee;
-  flex-shrink: 0;
-  border-right: 1px solid #e2e8f0;
-  padding-right: 10px;
-}
-.wa-update-card-icon svg {
-  width: 28px;
-  height: 28px;
-}
-.wa-update-card-body {
-  flex: 1;
-  min-width: 0;
-}
-.wa-update-card-title {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: #0f172a;
-  line-height: 1.3;
-  margin-bottom: 3px;
-}
-.wa-update-card-desc {
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #475569;
-  line-height: 1.4;
-}
-.wa-update-card-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  color: #475569;
-}
-.wa-updates-info-banner {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #eef5ff;
-  border: 1px solid #cfe0fc;
-  border-radius: 16px;
-  padding: 13px 14px;
-}
-.wa-updates-info-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  background: #1769ee;
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.wa-updates-info-text {
-  border-left: 1.5px solid #93c5fd;
-  padding-left: 12px;
-  min-width: 0;
-}
-.wa-updates-info-title {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #0f172a;
-  line-height: 1.3;
-  margin-bottom: 2px;
-}
-.wa-updates-info-sub {
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: #475569;
-  line-height: 1.4;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Reusable Optional Details Modal (z-index 90 so existing Modal.open at z-index 100 stacks cleanly on top) */
-.wa-opt-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.wa-opt-card {
-  width: 100%;
-  max-width: 420px;
-  max-height: 88vh;
-  overflow-y: auto;
-  background: #ffffff;
-  border-radius: 22px;
-  padding: 20px 18px 16px;
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
-}
-.wa-opt-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-.wa-opt-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.wa-opt-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #0f172a;
-  letter-spacing: -0.015em;
-}
-.wa-opt-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #e0edff;
-  color: #1769ee;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.wa-opt-close-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #334155;
-  flex-shrink: 0;
-}
-.wa-opt-close-btn:hover {
-  background: #f1f5f9;
-}
-.wa-opt-subtitle {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: #475569;
-  margin-bottom: 14px;
-  line-height: 1.4;
-}
-.wa-opt-field-label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin-bottom: 8px;
-}
-.wa-opt-inputs-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.wa-opt-input-row {
-  display: flex;
-  align-items: center;
-  border: 1.25px solid #cbd5e1;
-  border-radius: 12px;
-  background: #ffffff;
-  padding: 2px 6px 2px 12px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.wa-opt-input-row:focus-within {
-  border-color: #1769ee;
-  box-shadow: 0 0 0 3px rgba(23, 105, 238, 0.12);
-}
-.wa-opt-input-row input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  padding: 9px 4px 9px 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #0f172a;
-}
-.wa-opt-input-row input::placeholder {
-  color: #94a3b8;
-  font-weight: 400;
-}
-.wa-opt-row-clear {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #64748b;
-  flex-shrink: 0;
-}
-.wa-opt-row-clear:hover {
-  background: #f1f5f9;
-  color: #0f172a;
-}
-.wa-opt-sugg-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.wa-opt-sugg-title {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-.wa-opt-manage-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #1769ee;
-}
-.wa-opt-chips-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 14px;
-}
-.wa-opt-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1.25px solid #93c5fd;
-  background: #ffffff;
-  color: #1769ee;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.25;
-  transition: background 0.14s ease, border-color 0.14s ease;
-}
-.wa-opt-chip:hover {
-  background: #eff6ff;
-  border-color: #1769ee;
-}
-.wa-opt-delivery-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border: 1.25px solid #cbd5e1;
-  border-radius: 12px;
-  background: #ffffff;
-  padding: 11px 12px;
-  margin-bottom: 14px;
-  text-align: left;
-}
-.wa-opt-delivery-row:hover {
-  border-color: #1769ee;
-}
-.wa-opt-delivery-text {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #0f172a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.wa-opt-footer-note {
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #64748b;
-  margin-top: 10px;
-}
 
-/* Payment Reminders Screen */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .pr-summary-card {
   display: flex;
   align-items: center;
@@ -987,7 +624,7 @@ small {
   will-change: transform, opacity;
 }
 
-/* Phase 2 (Unified content-sheet lift into final resting position): background, calendar, hamburger & bottom-nav stay stationary */
+
 .page-container.gf-sheet-entering > :not(.top-header),
 .page-container.gf-sheet-entering > .top-header .top-header-left {
   transform: translate3d(0, 0, 0) !important;
@@ -1312,14 +949,7 @@ small {
   body {
     background: #ffffff !important;
   }
-  .sidebar-nav,
-  .bottom-nav,
-  .no-print,
-  .top-icon-actions,
-  .invoice-action-buttons,
-  .toast-container {
-    display: none !important;
-  }
+  
   .app-main {
     padding: 0 !important;
   }
@@ -1334,11 +964,7 @@ small {
   }
 }
 
-/*
-   GarageFlow — Reusable UI Components & Screen Layouts (components.css)
-   Covers all 11 reference screens, 1-row 3-card dashboard, invoice preview,
-   Settings, Business Profile, WhatsApp Integration & Logout Confirmation
-   */
+
 
 /* 1. Cards & Surfaces */
 .card {
@@ -1476,28 +1102,11 @@ small {
   background: #dbeafe;
 }
 
-.btn-whatsapp {
-  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-  color: #ffffff;
-  border-radius: var(--radius-pill);
-  padding: 0.65rem 1.1rem;
-  min-height: 44px;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
-  flex-shrink: 0;
-}
 
-.btn-whatsapp:hover {
-  background: #15803d;
-}
 
-.btn-whatsapp-soft {
-  background: var(--color-success-light);
-  color: var(--color-success);
-  border: 1.5px solid var(--color-success-border);
-  font-weight: 700;
-}
+
+
+
 
 .btn-danger-outline {
   background: var(--color-danger-light);
@@ -2050,7 +1659,7 @@ small {
   flex-shrink: 0;
 }
 
-/* Toggle Switch (Image 3 Enable Staff Login) */
+
 .toggle-switch {
   position: relative;
   display: inline-block;
@@ -2625,7 +2234,7 @@ small {
   vertical-align: top;
 }
 
-/* 13. Admin Settings, Business Profile & WhatsApp Integration (Images 8, 9, 10) */
+
 .settings-section-label {
   font-size: var(--text-xs);
   font-weight: 800;
@@ -2686,34 +2295,11 @@ small {
 .settings-icon-box.green { background: var(--color-success-light); color: var(--color-success); }
 .settings-icon-box.red { background: var(--color-danger-light); color: var(--color-danger); }
 
-.wa-steps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  position: relative;
-}
 
-.wa-step-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  position: relative;
-}
 
-.wa-step-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
+
+
+
 
 /* 14. Invoice & Bill Details Layouts */
 .invoice-card-layout {
@@ -2882,6 +2468,155 @@ small {
 .form-input.input-error { border-color: var(--color-danger); }
 .form-error-msg { font-size: var(--text-xs); color: var(--color-danger); margin-top: 4px; font-weight: 500; }
 
+
+
+
+/* 1. Complete Pre-Designed Hero Image rendered directly at natural aspect ratio */
+
+
+
+
+
+
+
+
+
+/* 3. Compact Owner and Staff Selection Cards in One Horizontal Row */
+.role-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.role-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: clamp(4px, 0.75vh, 7px) 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.role-card:hover {
+  border-color: #93c5fd;
+}
+
+.role-card.selected {
+  background: #ebf3ff;
+  border: 1.8px solid var(--color-primary);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.role-check-badge {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-check-badge svg {
+  width: 9px;
+  height: 9px;
+}
+
+.role-card.selected .role-check-badge {
+  display: inline-flex;
+}
+
+.role-icon-wrap {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  margin-bottom: 1px;
+}
+
+.role-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+}
+
+.role-card.selected .role-icon-wrap {
+  color: var(--color-primary);
+}
+
+.role-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+.role-desc {
+  font-size: 9.75px;
+  color: var(--color-muted);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* 5. Sign In Button */
+
+
+/* 6. Security Information Strip (Single Line) */
+
+
+
+
+
+
+/* 7. Contact Information — Strictly One Single Line on Mobile */
+
+
+/* 8. Final Footer */
+
+
+
+
+
+
+
+
+/* 9. Mobile & Tablet Keyboard Behaviour (<= 1024px)
+   Immediately hide the entire hero image when Email or Password input is focused */
+@media (max-width: 1024px) {
+  
+
+  
+}
+
+/* Desktop & Laptop (> 1024px): Always display the hero image even when inputs are focused */
+@media (min-width: 1025px) {
+  
+}
+
 /* 17. Navigation (Bottom Mobile Nav & Desktop Sidebar) */
 .bottom-nav {
   position: fixed;
@@ -2922,37 +2657,14 @@ small {
   border-radius: 3px 3px 0 0;
 }
 
-.sidebar-nav {
-  display: none;
-  width: var(--sidebar-width);
-  background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--space-5) var(--space-4);
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  flex-shrink: 0;
-}
 
-.sidebar-menu { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-6); }
-.sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  width: 100%;
-  text-align: left;
-}
-.sidebar-link:hover { background: var(--color-surface-blue); color: var(--color-primary); }
-.sidebar-link.active { background: var(--color-primary); color: #ffffff; box-shadow: var(--shadow-button); }
 
-/* 18. Modals & Centered Logout Confirmation (Image 11) */
+
+
+
+
+
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -3020,46 +2732,16 @@ small {
 
 .modal-title { font-size: var(--text-xl); font-weight: 800; color: var(--color-text); }
 
-/* Logout Confirmation Popup Styling (Section 14) */
-.logout-confirm-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
 
-.logout-icon-circle {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
 
-.logout-confirm-title {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--color-text);
-  margin-bottom: 6px;
-}
 
-.logout-confirm-subtitle {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  margin-bottom: 20px;
-}
 
-.logout-confirm-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-}
+
+
+
+
+
+
 
 /* Payment Method Selector & Progress Bar */
 .amount-pay-row { display: flex; flex-direction: column; gap: 10px; }
@@ -3247,9 +2929,7 @@ small {
 
 /* Laptop & Desktop Layout (>= 1025px) */
 @media (min-width: 1025px) {
-  .sidebar-nav {
-    display: flex;
-  }
+  
 
   .bottom-nav {
     display: none;
@@ -3673,9 +3353,7 @@ small {
         size: A4 portrait;
         margin: 10mm;
       }
-      .no-print, .bottom-nav, .sidebar-nav, .subpage-header {
-        display: none !important;
-      }
+      .no-print, .bottom-nav, 
       .inv-v2-card {
         box-shadow: none !important;
         border: 1px solid #cbd5e1 !important;
@@ -4135,11 +3813,7 @@ small {
       background-attachment: fixed !important;
     }
 
-    .app-shell:not(.auth-layout),
-    .app-main,
-    .page-container {
-      background: transparent !important;
-    }
+    .app-shell:not(
 
     /* Individual Cards, Containers, Bars, Inputs & Panels = Clean Solid Surfaces (No Glass Blur) */
     .card,
@@ -5044,12 +4718,7 @@ small {
       border-color: #0b65f8;
     }
 
-    /*
-       DRAFT 2 UI IMPROVEMENTS:
-       - Part 5: Image 01 WhatsApp-Style Active Navigation Pill (GarageFlow Blue)
-       - Part 6: Image 02 Selection Trigger Polish
-       - Part 2: Staff Registration & Admin Approval Badges/Actions
-       */
+    
 
     .bottom-nav {
       height: calc(72px + var(--safe-bottom)) !important;
@@ -5124,9 +4793,7 @@ small {
       border-color: var(--color-primary) !important;
     }
 
-    /*
-       SUPABASE STAFF ACCOUNT CREATION & PASSWORD SETUP STYLES
-       */
+    
     .staff-setup-shell {
       width: 100%;
       max-width: 460px;
@@ -5200,24 +4867,9 @@ small {
       color: #15803d;
     }
 
-    .login-setup-success-banner {
-      background: #ecfdf5;
-      border: 1.5px solid #86efac;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      color: #065f46;
-      font-size: 11.5px;
-      line-height: 1.38;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    
 
-/*
-   GarageFlow — Unified 3-Role Login & Superadmin Screens (Additive Styles)
-   */
+
 .role-selector-grid.role-selector-3col {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5258,25 +4910,398 @@ small {
   color: #1769EE;
 }
 
-.login-role-dynamic-heading {
-  font-size: 0.96rem;
-  font-weight: 800;
-  color: #102653;
-  margin: 4px 0 6px;
-  letter-spacing: -0.01em;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Staff Management Card Non-Overlap Responsive Layout */
+.staff-directory-card {
+  overflow: hidden;
+  align-items: center;
 }
 
-/* WhatsApp-branded Share Card ONLY (Invoice Preview action grid) */
-.btn-whatsapp-share-card {
-  background: #EAFBF0 !important;
-  color: #0D5C2B !important;
-  border: 1.5px solid #25D366 !important;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.14);
+.staff-directory-left {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.staff-directory-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.staff-directory-name {
   font-weight: 800;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.staff-directory-sub {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  line-height: 1.35;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.staff-directory-right {
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Dynamic Garage Owners List */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes saSheetFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes saSheetSlideUp {
+  from { transform: translateY(100%); opacity: 0.92; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+   GarageFlow — Responsive In-App A4 Invoice Preview Stage (Mobile + Desktop)
+   */
+.inv-preview-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid #DCE7F9;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(16, 38, 83, 0.05);
 }
 
-    /* Share Invoice Format Selection Popup (WhatsApp Workflow) */
+.inv-preview-zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #F4F8FF;
+  border: 1px solid #D9E7FC;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.inv-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inv-zoom-btn {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #C8DCFA;
+  background: #FFFFFF;
+  color: #102653;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.inv-zoom-btn:hover {
+  background: #E8F1FF;
+  color: #1769EE;
+}
+
+.inv-zoom-btn.active {
+  background: #1769EE;
+  border-color: #1769EE;
+  color: #FFFFFF;
+}
+
+.inv-a4-stage-outer {
+  width: 100%;
+  background: #E5EDF8;
+  border: 1px solid #CFDEF5;
+  border-radius: 18px;
+  padding: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+
+.inv-a4-stage-center {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 100%;
+}
+
+.inv-a4-scale-box {
+  position: relative;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(10, 34, 100, 0.16);
+  overflow: hidden;
+}
+
+.inv-a4-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 794px;
+  height: 1123px;
+  border: 0;
+  background: #FFFFFF;
+  transform-origin: top left;
+  display: block;
+}
+
+
+
+    
     .share-inv-modal {
       position: relative;
       text-align: center;
@@ -5460,73 +5485,9 @@ small {
       color: #475569;
     }
 
-.btn-whatsapp-share-card:hover:not(:disabled) {
-  background: #D9F7E4 !important;
-  border-color: #1EBE5D !important;
-  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.22);
-}
-
-.wa-brand-badge-svg {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  display: inline-block;
-}
 
 
 
-/* =========================================================================
-   Staff-Only Extraction Overrides (Desktop Navigation & Single-Column Grid)
-   ========================================================================= */
-@media (min-width: 1025px) {
-  /* Keep Staff 3-tab bottom navigation visible on desktop since Sidebar/Drawer are excluded */
-  .bottom-nav {
-    display: grid !important;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    bottom: 14px;
-    width: min(560px, calc(100vw - 48px));
-    border-radius: 22px;
-    border: 1px solid rgba(203, 213, 225, 0.85);
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
-    padding: 6px 12px;
-  }
-
-  .app-main {
-    padding-bottom: calc(var(--bottom-nav-height) + 40px) !important;
-  }
-
-  .page-container {
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-
-  /* Staff dashboard has no Admin Staff Management right column */
-  .dashboard-columns {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-.staff-empty-card {
-  text-align: center;
-  padding: 28px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.staff-empty-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
 
 
 /* ==========================================================================
@@ -5722,6 +5683,25 @@ small {
   }
 }
 
+/* Responsive currency value sizing for Payments revenue summary cards */
+.dashboard-row-3.gf-summary-cards-row .dashboard-stat-value.gf-revenue-value {
+  font-size: clamp(14px, 4.1vw, 21px) !important;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+@media (min-width: 769px) {
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value.gf-revenue-value {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 379px) {
+  .dashboard-row-3.gf-summary-cards-row .dashboard-stat-value.gf-revenue-value {
+    font-size: clamp(12.5px, 3.8vw, 17px) !important;
+  }
+}
+
 /* Liquid Glass effect for Customers & Vehicles count pills (inspired by info banner) */
 .customer-counts-row .count-pill {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(238, 245, 255, 0.62) 100%) !important;
@@ -5734,4 +5714,260 @@ small {
     0 1px 2px rgba(15, 23, 42, 0.03) !important;
   padding: 0.62rem 0.85rem !important;
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease !important;
+}
+
+/* ============================================================================
+   GarageFlow — Live Preview! Button & Disclaimer Popup
+   ============================================================================ */
+
+
+
+
+
+
+.lp-disclaimer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 4px 2px 2px;
+}
+
+.lp-disclaimer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.lp-disclaimer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #0f172a;
+}
+
+.lp-bullet-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.lp-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.lp-btn-cancel,
+.lp-btn-continue {
+  height: 46px;
+  min-height: 46px;
+  width: 100%;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease, opacity 150ms ease;
+}
+
+.lp-btn-cancel {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.lp-btn-cancel:hover {
+  background: #e2e8f0;
+}
+
+.lp-btn-continue {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid transparent;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.lp-btn-continue:hover {
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.36);
+}
+
+.lp-btn-cancel:active,
+.lp-btn-continue:active {
+  transform: scale(0.98);
+}
+
+.lp-btn-cancel:disabled,
+.lp-btn-continue:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 360px) {
+  .lp-disclaimer-item {
+    font-size: 0.875rem;
+  }
+
+  .lp-modal-actions {
+    gap: 8px;
+  }
+
+  .lp-btn-cancel,
+  .lp-btn-continue {
+    height: 42px;
+    min-height: 42px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Empty-state card when creating a New Service Visit with 0 customers */
+.staff-empty-card {
+  text-align: center;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.staff-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================================
+   GarageFlow Admin Portal — Extraction & Responsive Overrides
+   (No Sidebar/Drawer; 4-Tab Floating Dock on Desktop >= 1025px)
+   ========================================================================= */
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-main {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 1025px) {
+  .bottom-nav {
+    display: grid !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: 14px !important;
+    width: min(620px, calc(100vw - 48px)) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(203, 213, 225, 0.85) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10) !important;
+    padding: 6px 14px !important;
+    z-index: 90 !important;
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+    padding-bottom: calc(var(--bottom-nav-height, 68px) + 44px) !important;
+  }
+
+  .page-container {
+    max-width: 1080px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Invoice Preview: Exactly 3 Action Buttons (PDF, JPEG, Print) */
+.inv-actions-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .inv-actions-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Payment-Pending Invoice Lock Notice */
+.inv-locked-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 6px 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Business Profile Read-Only Spec Chips */
+.bp-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 540px) {
+  .bp-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bp-spec-tile {
+  background: var(--color-surface-subtle, #f8fafc);
+  border: 1px solid var(--color-border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.bp-spec-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-muted, #64748b);
+  margin-bottom: 3px;
+}
+
+.bp-spec-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text, #0f172a);
+}
+
+/* Liquid Glass effect for Customers & Vehicles count pills */
+.customer-counts-row .count-pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(238, 245, 255, 0.62) 100%) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border: 1px solid rgba(207, 224, 252, 0.95) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 4px 14px rgba(37, 99, 235, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  padding: 0.62rem 0.85rem !important;
 }
