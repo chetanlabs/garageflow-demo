@@ -1133,7 +1133,7 @@ function normalizeCustomer(c) {
   return c;
 }
 
-const LIVE_PREVIEW_SESSION_KEY = 'garageflow_live_preview_session_v2';
+const GARAGEFLOW_STORAGE_KEY = 'garageflow_app_data_v1';
 
 function buildFreshLivePreviewData() {
   const fresh = cloneDeep(INITIAL_DATA);
@@ -1150,7 +1150,7 @@ function buildFreshLivePreviewData() {
 
 function loadPersistedData() {
   try {
-    const raw = sessionStorage.getItem(LIVE_PREVIEW_SESSION_KEY);
+    const raw = localStorage.getItem(GARAGEFLOW_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.businessProfile) {
@@ -1173,7 +1173,7 @@ function loadPersistedData() {
 function savePersistedData() {
   try {
     if (AppState && AppState.data) {
-      sessionStorage.setItem(LIVE_PREVIEW_SESSION_KEY, JSON.stringify(AppState.data));
+      localStorage.setItem(GARAGEFLOW_STORAGE_KEY, JSON.stringify(AppState.data));
     }
   } catch (err) {}
 }
