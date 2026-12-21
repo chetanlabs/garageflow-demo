@@ -89,7 +89,7 @@ const INITIAL_DATA = {
     qrVerified: false,
     qrStatusText: 'No QR code uploaded yet',
     autoInvoiceNumber: true,
-    currentInvoiceSeq: 4,
+    currentInvoiceSeq: 1,
     invoiceFormat: 'INV-01',
     autoInvoiceDate: true,
     showBusinessAddress: true,
@@ -1169,6 +1169,14 @@ function loadPersistedData() {
         parsed.businessProfile.logoDataUrl = resolveAutomasterLogoSrc(parsed.businessProfile.logoDataUrl);
         if (parsed.invoiceSettings) {
           parsed.invoiceSettings.logoDataUrl = resolveAutomasterLogoSrc(parsed.invoiceSettings.logoDataUrl);
+        }
+        if (!Array.isArray(parsed.invoices) || parsed.invoices.length === 0) {
+          if (parsed.tenant) {
+            parsed.tenant.nextInvoiceSeq = 1;
+          }
+          if (parsed.invoiceSettings) {
+            parsed.invoiceSettings.currentInvoiceSeq = 1;
+          }
         }
         return parsed;
       }
@@ -16572,7 +16580,7 @@ function renderInvoiceSettingsPage(container) {
   const cfg = AppState.data.invoiceSettings || INITIAL_DATA.invoiceSettings;
   const bp = AppState.data.businessProfile || {};
   const logoUrl = cfg.logoDataUrl || bp.logoDataUrl;
-  const formattedPreviewNo = formatInvoiceNumber(cfg.currentInvoiceSeq || 4, cfg.invoiceFormat);
+  const formattedPreviewNo = formatInvoiceNumber(cfg.currentInvoiceSeq || 1, cfg.invoiceFormat);
 
   container.innerHTML = `
     <div class="page-container">
@@ -16718,7 +16726,7 @@ function renderInvoiceSettingsPage(container) {
               id="inv-next-seq-input"
               class="form-input"
               min="1"
-              value="${cfg.currentInvoiceSeq || 4}"
+              value="${cfg.currentInvoiceSeq || 1}"
             />
           </div>
           <div>
@@ -16726,7 +16734,7 @@ function renderInvoiceSettingsPage(container) {
             <select id="inv-format-select" class="form-select">
               ${['INV-01', 'INV-001', 'INVOICE-001', 'INV-{####}']
                 .map(
-                  (fmt) => `<option value="${fmt}" ${cfg.invoiceFormat === fmt ? 'selected' : ''}>${fmt} (Next: ${formatInvoiceNumber(cfg.currentInvoiceSeq || 4, fmt)})</option>`
+                  (fmt) => `<option value="${fmt}" ${cfg.invoiceFormat === fmt ? 'selected' : ''}>${fmt} (Next: ${formatInvoiceNumber(cfg.currentInvoiceSeq || 1, fmt)})</option>`
                 )
                 .join('')}
             </select>
@@ -17041,7 +17049,7 @@ function bindInvoiceSettingsEvents(container) {
     const openInvFormatPopup = (e) => {
       e.preventDefault();
       const currentCfg = AppState.data.invoiceSettings || INITIAL_DATA.invoiceSettings;
-      const seqNum = currentCfg.currentInvoiceSeq || 4;
+      const seqNum = currentCfg.currentInvoiceSeq || 1;
       const formatOptions = ['INV-01', 'INV-001', 'INVOICE-001', 'INV-{####}'].map((fmt) => ({
         value: fmt,
         label: fmt,
@@ -17104,7 +17112,7 @@ function bindInvoiceSettingsEvents(container) {
     AppState.updateInvoiceSettings({
       thankYouMessage: ty ? ty.value.trim() : 'Thank you for choosing our garage!',
       additionalNote: note ? note.value.trim() : '',
-      currentInvoiceSeq: seq ? Math.max(1, Number(seq.value) || 1) : 4
+      currentInvoiceSeq: seq ? Math.max(1, Number(seq.value) || 1) : 1
     });
   }
 
